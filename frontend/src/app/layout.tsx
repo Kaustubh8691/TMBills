@@ -24,8 +24,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="page-bg min-h-full text-slate-900 antialiased">
+      <body
+        className="page-bg min-h-full text-slate-900 antialiased"
+        suppressHydrationWarning
+      >
         <Providers>
           <Navbar />
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</div>
