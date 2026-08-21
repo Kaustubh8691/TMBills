@@ -305,6 +305,8 @@ This keeps REST as source of truth and avoids emitting events for failed writes.
 
 Moves orders older than 30 days from `orders` to `orders_archive`.
 
+You can still call this manually any time. The backend also runs the **same job automatically every day at 09:00 Asia/Kolkata** via `node-cron` (`backend/src/jobs/archive.job.ts`) when the server is running.
+
 Success response:
 
 ```json

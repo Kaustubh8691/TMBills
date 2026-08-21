@@ -3,6 +3,10 @@ import app from "./app";
 import { config } from "./config/env";
 import { connectDatabase, disconnectDatabase } from "./config/database";
 import { closeSocket, initSocket } from "./socket/socket";
+import {
+  startArchiveScheduler,
+  stopArchiveScheduler,
+} from "./jobs/archive.job";
 import { logger } from "./utils/logger";
 
 async function startServer(): Promise<void> {
@@ -10,6 +14,7 @@ async function startServer(): Promise<void> {
 
   const server = http.createServer(app);
   initSocket(server);
+  startArchiveScheduler();
 
   server.listen(config.port, () => {
     logger.info("server_started", {
@@ -25,6 +30,7 @@ async function startServer(): Promise<void> {
 
   const shutdown = async (signal: string) => {
     logger.info("shutdown_started", { signal });
+    stopArchiveScheduler();
     server.close(async () => {
       closeSocket();
       await disconnectDatabase();
